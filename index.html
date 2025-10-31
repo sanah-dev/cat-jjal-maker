@@ -31,8 +31,6 @@
     <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
 
     <script type="text/babel">
-      console.log('야옹');
-
       function CatItem(props) {
         return (
           <li>
@@ -53,11 +51,20 @@
           gap: '15px',
         };
 
+        const CAT1 = 'https://cataas.com/cat/HSENVDU4ZMqy7KQ0/says/react';
+        const CAT2 = 'https://cataas.com/cat/BxqL2EjFmtxDkAm2/says/inflearn';
+        const CAT3 = 'https://cataas.com/cat/18MD6byVC1yKGpXp/says/JavaScript';
+        const cats = [CAT1, CAT2, CAT3];
+
+        // const 예시 = ['고양1', '고양2', '고양3'];
+        // console.log(예시.map((cat) => cat + '귀여워'));
+        // console.log(예시.map((cat) => <h1>cat + 귀여워</h1>));
+
         return (
           <ul style={favoritesStyle}>
-            <CatItem img='https://cataas.com/cat/HSENVDU4ZMqy7KQ0/says/react' />
-            <CatItem img='https://cataas.com/cat/BxqL2EjFmtxDkAm2/says/inflearn' />
-            <CatItem img='https://cataas.com/cat/18MD6byVC1yKGpXp/says/JavaScript' />
+            {cats.map((cat) => (
+              <CatItem img={cat} key={cat} />
+            ))}
           </ul>
         );
       }
@@ -109,9 +116,6 @@
 
         const [counter, setCounter] = React.useState(1);
         const [mainCat, setMainCat] = React.useState(CAT1);
-
-        console.log('카운터:', counter);
-        console.log('고양이:', mainCat);
 
         function handleFormSubmit(event) {
           event.preventDefault();
