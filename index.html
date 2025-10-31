@@ -73,12 +73,32 @@
         );
       };
 
-      const Form = ({ handleFormSubmit }) => {
+      const Form = ({}) => {
         const [value, setValue] = React.useState('');
+        const [errorMessage, setErrorMessage] = React.useState('');
 
         function handleInputChange(event) {
-          // console.log(event.target.value.toUpperCase());
-          setValue(event.target.value.toUpperCase());
+          const userValue = event.target.value.toUpperCase();
+          const includesHangul = (text) => /[ㄱ-ㅎ|ㅏ-ㅣ|가-힣]/i.test(text);
+          setErrorMessage(''); //검증하기 전 초기화
+
+          // 한글을 포함해서 입력할 수 없음
+          console.log(includesHangul(userValue));
+
+          if (includesHangul(userValue)) {
+            setErrorMessage('한글은 입력할 수 없습니다.');
+          }
+          setValue(userValue);
+        }
+
+        // 빈 값으로 입력할 수 없음
+        function handleFormSubmit(e) {
+          e.preventDefault();
+          setErrorMessage(''); //검증하기 전 초기화
+
+          if (value === '') {
+            setErrorMessage('빈 값으로 만들 수 없습니다.');
+          }
         }
 
         return (
@@ -90,8 +110,8 @@
               value={value}
               onChange={handleInputChange}
             />
-
             <button type='submit'>생성</button>
+            <p style={{ color: 'red' }}>{errorMessage}</p>
           </form>
         );
       };
