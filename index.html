@@ -87,9 +87,17 @@
       };
 
       const Form = () => {
+        const counterState = React.useState(1);
+        const counter = counterState[0];
+        const setCounter = counterState[1];
+        // const [counter, setCounter] = React.useState(1); 로 줄여 쓸수있음
+
+        console.log('카운터', counter);
+
         function handleFormSubmit(event) {
           event.preventDefault();
           console.log('폼 전송됨');
+          setCounter(counter + 1);
         }
 
         return (
@@ -110,7 +118,7 @@
 
       const app = (
         <div>
-          <Title>1번째 고양이 가라사대</Title>
+          <Title>n번째 고양이 가라사대</Title>
           <Form />
           <MainCard img='https://cataas.com/cat/HSENVDU4ZMqy7KQ0/says/react' />
           <Favorites />
