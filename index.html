@@ -43,63 +43,65 @@
     <script type="text/babel">
       console.log('야옹');
 
-      const catItem = (
-        <li>
-          <img src='https://cataas.com/cat/HSENVDU4ZMqy7KQ0/says/react' />
-        </li>
-      );
+      function CatItem(props) {
+        console.log(props);
 
-      const FOO = 'hello world';
+        return (
+          <li>
+            <img src={props.img} />
+          </li>
+        );
+      }
 
-      const favorites = (
-        <ul className='favorites'>
-          {1 + 2}
-          {FOO}
-          {FOO === 'hello world' ? 'true' : 'false'}
+      function Favorites() {
+        return (
+          <ul className='favorites'>
+            <CatItem img='https://cataas.com/cat/HSENVDU4ZMqy7KQ0/says/react' />
+            <CatItem img='https://cataas.com/cat/BxqL2EjFmtxDkAm2/says/inflearn' />
+            <CatItem img='https://cataas.com/cat/18MD6byVC1yKGpXp/says/JavaScript' />
+          </ul>
+        );
+      }
 
-          {catItem}
-          {catItem}
-          {catItem}
-        </ul>
-      );
+      //화살표함수
+      const MainCard = ({ img }) => {
+        //props.img 꺼내쓰기
+        return (
+          <div className='main-card'>
+            <img src={img} alt='고양이' width='400' />
+            <button>🤍</button>
+          </div>
+        );
+      };
 
-      const mainCard = (
-        <div className='main-card'>
-          <img
-            src='https://cataas.com/cat/HSENVDU4ZMqy7KQ0/says/react'
-            alt='고양이'
-            width='400'
-          />
-          <button>🤍</button>
-        </div>
-      );
+      const Form = () => {
+        return (
+          <form>
+            <input
+              type='text'
+              name='name'
+              placeholder='영어 대사를 입력해주세요'
+            />
+            <button type='submit'>생성</button>
+          </form>
+        );
+      };
 
-      const form = (
-        <form>
-          <input
-            type='text'
-            name='name'
-            placeholder='영어 대사를 입력해주세요'
-          />
-          <button type='submit'>생성</button>
-        </form>
-      );
+      const Title = (props) => {
+        console.log(props);
+        return <h1>{props.children}</h1>;
+      };
 
-      const title = <h1>1번째 고양이 가라사대</h1>;
-
-      // 여러가지 요소를 렌더하고싶으면
       const app = (
         <div>
-          {title}
-          {form}
-          {mainCard}
-          {favorites}
+          <Title>1번째 고양이 가라사대</Title>
+          <Form />
+          <MainCard img='https://cataas.com/cat/HSENVDU4ZMqy7KQ0/says/react' />
+          <Favorites />
         </div>
       );
 
-      // 한가지 요소를 렌더하고 싶으면
       const 여기에그려 = document.querySelector('#app');
-
       ReactDOM.createRoot(여기에그려).render(app);
     </script>
   </body>
