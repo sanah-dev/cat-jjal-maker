@@ -15,16 +15,6 @@
       left: -45px;
       bottom: 15px;
     }
-    .favorites {
-      list-style: none;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-    .favorites img {
-      width: 150px;
-    }
   </style>
 
   <body>
@@ -44,18 +34,29 @@
       console.log('야옹');
 
       function CatItem(props) {
-        console.log(props);
-
         return (
           <li>
-            <img src={props.img} />
+            <img
+              src={props.img}
+              // 인라인 스타일로 스타일링
+              style={{ width: '150px', border: '1px solid red' }}
+            />
           </li>
         );
       }
 
       function Favorites() {
+        // js 오브젝트로 스타일링
+        const favoritesStyle = {
+          listStyle: 'none',
+          display: 'flex',
+          justifyContent: 'center',
+          flexWrap: 'wrap',
+          gap: '15px',
+        };
+
         return (
-          <ul className='favorites'>
+          <ul style={favoritesStyle}>
             <CatItem img='https://cataas.com/cat/HSENVDU4ZMqy7KQ0/says/react' />
             <CatItem img='https://cataas.com/cat/BxqL2EjFmtxDkAm2/says/inflearn' />
             <CatItem img='https://cataas.com/cat/18MD6byVC1yKGpXp/says/JavaScript' />
@@ -63,9 +64,7 @@
         );
       }
 
-      //화살표함수
       const MainCard = ({ img }) => {
-        //props.img 꺼내쓰기
         return (
           <div className='main-card'>
             <img src={img} alt='고양이' width='400' />
@@ -88,7 +87,6 @@
       };
 
       const Title = (props) => {
-        console.log(props);
         return <h1>{props.children}</h1>;
       };
 
