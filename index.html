@@ -26,8 +26,10 @@
       width: 150px;
     }
   </style>
+
   <body>
-    <h1>1번째 고양이 가라사대</h1>
+    <div id="app"></div>
+    <!-- <h1>1번째 고양이 가라사대</h1>
     <form>
       <input type="text" name="name" placeholder="영어 대사를 입력해주세요" />
       <button type="submit">생성</button>
@@ -59,9 +61,30 @@
           alt="고양이"
         />
       </li>
-    </ul>
-    <script>
-      console.log("야옹");
+    </ul> -->
+
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script type="text/babel">
+      console.log('야옹');
+
+      const catItem = (
+        <li>
+          <img src='https://cataas.com/cat/HSENVDU4ZMqy7KQ0/says/react' />
+        </li>
+      );
+
+      const same = document.querySelector('#app');
+
+      ReactDOM.createRoot(same).render(catItem);
     </script>
   </body>
 </html>
